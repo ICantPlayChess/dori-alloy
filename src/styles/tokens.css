@@ -1,0 +1,103 @@
+:root {
+  /* Font Families */
+  --font-text: "SF Pro Text", "SF Pro Icons", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "SF Pro Display", "SF Pro Icons", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Dark Theme Backgrounds */
+  --bg-black: #000000;
+  --bg-dark: #1d1d1f;
+  --bg-nav: #161617;
+  --bg-nav-alpha: rgba(22, 22, 23, 0.88);
+  --bg-card-glass: #2a2a2db8;
+  --bg-card-elevated: #424245b8;
+  --bg-control-dark: #333336;
+  --bg-accent-blue: #0071e3;
+  --bg-accent-blue-hover: #0077ed;
+
+  /* Light Theme Backgrounds (Shop routes) */
+  --bg-light: #f5f5f7;
+  --bg-light-alpha: #f5f5f7cc;
+  --bg-white: #ffffff;
+  --bg-light-pill: #e8e8ed;
+  --bg-light-control: #d2d2d7a3;
+
+  /* Text Colors */
+  --text-light: #f5f5f7;
+  --text-white: #ffffff;
+  --text-white-cc: #ffffffcc;
+  --text-white-eb: #ffffffeb;
+  --text-white-8f: #ffffff8f;
+  --text-muted: #86868b;
+  --text-link-dark: #2997ff;
+  --text-dark: #1d1d1f;
+  --text-dark-muted: #6e6e73;
+  --text-dark-b8: #000000b8;
+  --text-dark-cc: #000000cc;
+  --text-orange: #b64400;
+
+  /* Radii */
+  --radius-card: 28px;
+  --radius-card-lg: 36px;
+  --radius-card-md: 32px;
+  --radius-pill: 980px;
+  --radius-full: 999px;
+  --radius-sm: 10px;
+  --radius-xs: 8px;
+
+  /* Layout Widths */
+  --width-nav: 1024px;
+  --width-footer: 980px;
+  --width-content: 1260px;
+  --width-mixing: 1040px;
+  --width-wide: 1440px;
+
+  /* Typography Scale (Desktop default) */
+  --fs-hero: 80px;
+  --fs-section: 64px;
+  --fs-subhero: 40px;
+  --fs-card-title: 28px;
+  --fs-lead: 24px;
+  --fs-eyebrow: 21px;
+  --fs-body: 17px;
+  --fs-sm: 14px;
+  --fs-xs: 12px;
+
+  /* Section Spacing */
+  --section-pb: 160px;
+  --get-to-know-pt: 160px;
+  --get-to-know-pb: 216px;
+  --header-pb: 80px;
+  --gutter: 89px;
+}
+
+@media (max-width: 1068px) {
+  :root {
+    --fs-hero: 64px;
+    --fs-section: 56px;
+    --fs-card-title: 24px;
+    --fs-lead: 21px;
+    --fs-eyebrow: 19px;
+    --section-pb: 128px;
+    --get-to-know-pt: 128px;
+    --get-to-know-pb: 206px;
+    --header-pb: 64px;
+    --gutter: 47px;
+  }
+}
+
+@media (max-width: 734px) {
+  :root {
+    --fs-hero: 40px;
+    --fs-section: 40px;
+    --fs-subhero: 28px;
+    --fs-card-title: 21px;
+    --fs-lead: 19px;
+    --fs-eyebrow: 17px;
+    --fs-body: 17px;
+    --section-pb: 96px;
+    --get-to-know-pt: 96px;
+    --get-to-know-pb: 196px;
+    --header-pb: 48px;
+    --gutter: 24px;
+  }
+}

@@ -1,0 +1,179 @@
+.apple-footer {
+  font-size: 12px;
+  line-height: 1.33337;
+  padding: 0;
+}
+
+.apple-footer.theme-dark {
+  background-color: #1d1d1f;
+  color: #86868b;
+}
+
+.apple-footer.theme-light {
+  background-color: #f5f5f7;
+  color: #6e6e73;
+}
+
+.apple-footer-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 22px 24px;
+}
+
+.apple-footer-footnotes {
+  padding: 17px 0 11px;
+  border-bottom: 1px solid rgba(134, 134, 139, 0.25);
+}
+
+.apple-footer-footnotes p {
+  padding-bottom: 9.6px;
+}
+
+.apple-footer-breadcrumbs {
+  padding: 0;
+}
+
+.apple-footer-breadcrumbs-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 17px 0;
+}
+
+.apple-footer.theme-dark .apple-footer-breadcrumbs {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.apple-footer.theme-light .apple-footer-breadcrumbs {
+  color: #1d1d1f;
+}
+
+.apple-footer-sep {
+  opacity: 0.55;
+  margin-right: 6px;
+}
+
+.apple-footer-directory {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  padding-bottom: 24px;
+}
+
+.apple-footer-group {
+  margin-bottom: 20px;
+}
+
+.apple-footer-group-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.apple-footer.theme-dark .apple-footer-group-title {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.apple-footer.theme-light .apple-footer-group-title {
+  color: #1d1d1f;
+}
+
+.apple-footer-group-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  cursor: default;
+}
+
+.apple-footer-plus {
+  display: none;
+}
+
+.apple-footer-group-list li {
+  margin-bottom: 6px;
+}
+
+.apple-footer-group-list li a:hover {
+  text-decoration: underline;
+}
+
+.apple-footer-bottom {
+  padding-top: 12px;
+}
+
+.apple-footer-shop-info {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(134, 134, 139, 0.25);
+  margin-bottom: 12px;
+}
+
+.apple-footer.theme-dark .apple-footer-shop-info a {
+  color: #2997ff;
+  text-decoration: underline;
+}
+
+.apple-footer.theme-light .apple-footer-shop-info a {
+  color: #0066cc;
+  text-decoration: underline;
+}
+
+.apple-footer-legal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.apple-footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.apple-footer-legal-links li a:hover,
+.apple-footer-locale a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 833px) {
+  .apple-footer-directory {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .apple-footer-group {
+    margin-bottom: 0;
+    border-bottom: 1px solid rgba(134, 134, 139, 0.25);
+  }
+
+  .apple-footer-group-title {
+    margin-bottom: 0;
+  }
+
+  .apple-footer-group-btn {
+    padding: 10px 0;
+    cursor: pointer;
+  }
+
+  .apple-footer-plus {
+    display: inline-block;
+    font-size: 14px;
+  }
+
+  .apple-footer-group-list {
+    display: none;
+    padding-bottom: 12px;
+  }
+
+  .apple-footer-group.is-open .apple-footer-group-list {
+    display: block;
+  }
+}

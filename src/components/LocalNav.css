@@ -1,0 +1,113 @@
+.local-nav {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background-color: rgba(22, 22, 23, 0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.local-nav-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  height: 52px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.local-nav-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.011em;
+  color: #ffffff;
+}
+
+.local-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.local-nav-link-desktop {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.local-nav-link-desktop:hover {
+  color: #2997ff;
+}
+
+.local-nav-chevron-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 16px;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.local-nav-chevron-btn.is-open {
+  border-color: #0071e3;
+}
+
+.local-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0071e3;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 12px;
+  border-radius: 980px;
+  white-space: nowrap;
+}
+
+.local-nav-cta:hover {
+  background-color: #0077ed;
+}
+
+.local-nav-mobile-tray {
+  display: none;
+}
+
+@media (max-width: 734px) {
+  .local-nav-inner {
+    height: 48px;
+    padding: 0 16px;
+  }
+
+  .local-nav-title {
+    font-size: 19px;
+  }
+
+  .local-nav-link-desktop {
+    display: none;
+  }
+
+  .local-nav-chevron-btn {
+    display: inline-flex;
+  }
+
+  .local-nav-mobile-tray {
+    display: block;
+    padding: 12px 16px 18px 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #161617;
+  }
+
+  .local-nav-mobile-tray a {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.88);
+    display: block;
+    padding: 6px 0;
+  }
+}
