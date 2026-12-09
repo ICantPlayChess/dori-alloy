@@ -10,11 +10,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        logicPro: resolve(__dirname, 'logic-pro/index.html'),
-        inLogicPro: resolve(__dirname, 'in/logic-pro/index.html'),
-        store: resolve(__dirname, 'us/shop/goto/store/index.html'),
-        buyMac: resolve(__dirname, 'us/shop/goto/buy_mac/index.html'),
-        buyIpad: resolve(__dirname, 'us/shop/goto/buy_ipad/index.html'),
+        alloy: resolve(__dirname, 'alloy/index.html'),
+        docs: resolve(__dirname, 'docs/index.html'),
       },
     },
   },

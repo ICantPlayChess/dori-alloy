@@ -32,6 +32,12 @@
   gap: 18px;
 }
 
+.local-nav-links-desktop {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 .local-nav-link-desktop {
   font-size: 12px;
   color: rgba(255, 255, 255, 0.88);
@@ -46,7 +52,6 @@
   background: transparent;
   border: 1px solid transparent;
   color: rgba(255, 255, 255, 0.88);
-  font-size: 16px;
   width: 28px;
   height: 28px;
   align-items: center;
@@ -89,7 +94,7 @@
     font-size: 19px;
   }
 
-  .local-nav-link-desktop {
+  .local-nav-links-desktop {
     display: none;
   }
 

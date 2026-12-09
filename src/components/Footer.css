@@ -2,16 +2,8 @@
   font-size: 12px;
   line-height: 1.33337;
   padding: 0;
-}
-
-.apple-footer.theme-dark {
   background-color: #1d1d1f;
   color: #86868b;
-}
-
-.apple-footer.theme-light {
-  background-color: #f5f5f7;
-  color: #6e6e73;
 }
 
 .apple-footer-inner {
@@ -38,14 +30,7 @@
   align-items: center;
   gap: 8px;
   padding: 17px 0;
-}
-
-.apple-footer.theme-dark .apple-footer-breadcrumbs {
   color: rgba(255, 255, 255, 0.8);
-}
-
-.apple-footer.theme-light .apple-footer-breadcrumbs {
-  color: #1d1d1f;
 }
 
 .apple-footer-sep {
@@ -68,14 +53,7 @@
   font-size: 12px;
   font-weight: 600;
   margin-bottom: 8px;
-}
-
-.apple-footer.theme-dark .apple-footer-group-title {
   color: rgba(255, 255, 255, 0.88);
-}
-
-.apple-footer.theme-light .apple-footer-group-title {
-  color: #1d1d1f;
 }
 
 .apple-footer-group-btn {
@@ -114,13 +92,8 @@
   margin-bottom: 12px;
 }
 
-.apple-footer.theme-dark .apple-footer-shop-info a {
+.apple-footer-shop-info a {
   color: #2997ff;
-  text-decoration: underline;
-}
-
-.apple-footer.theme-light .apple-footer-shop-info a {
-  color: #0066cc;
   text-decoration: underline;
 }
 
@@ -132,13 +105,10 @@
   gap: 12px;
 }
 
-.apple-footer-legal-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+.apple-footer-locale a {
+  color: #2997ff;
 }
 
-.apple-footer-legal-links li a:hover,
 .apple-footer-locale a:hover {
   text-decoration: underline;
 }

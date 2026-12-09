@@ -1,33 +1,31 @@
 import { useState, useEffect } from 'react';
-import LogicProPage from './pages/LogicProPage';
-import ShopPage from './pages/ShopPage';
+import DouriPage from './pages/DouriPage';
+import AlloyPage from './pages/AlloyPage';
+import DocsSection from './components/DocsSection';
 
 function normalizeRoute(path) {
-  if (!path) return '/logic-pro/';
-  if (path.includes('/in/logic-pro')) return '/in/logic-pro/';
-  if (path.includes('/us/shop/goto/buy_mac')) return '/us/shop/goto/buy_mac';
-  if (path.includes('/us/shop/goto/buy_ipad')) return '/us/shop/goto/buy_ipad';
-  if (path.includes('/us/shop/goto/store')) return '/us/shop/goto/store';
-  return '/logic-pro/';
+  if (path && path.includes('/docs')) return '/docs/';
+  if (path && path.includes('/alloy')) return '/alloy/';
+  return '/';
 }
 
 export default function App({ initialRoute }) {
   const [route, setRoute] = useState(() =>
     normalizeRoute(initialRoute || window.location.pathname)
   );
+  const [initialDocId, setInitialDocId] = useState(null);
 
   useEffect(() => {
-    const isLight = route.startsWith('/us/shop/');
-    document.body.className = isLight ? 'theme-light' : 'theme-dark';
-
-    const titles = {
-      '/logic-pro/': 'Logic Pro - Apple',
-      '/in/logic-pro/': 'Logic Pro - Apple (IN)',
-      '/us/shop/goto/store': 'Apple Store Online - Apple',
-      '/us/shop/goto/buy_mac': 'Buy Mac - Apple',
-      '/us/shop/goto/buy_ipad': 'Buy iPad - Apple',
-    };
-    document.title = titles[route] || 'Logic Pro - Apple';
+    if (route === '/docs/') {
+      document.body.className = 'theme-docs';
+      document.title = 'Dōri & Alloy Install Guide — Documentation';
+    } else if (route === '/alloy/') {
+      document.body.className = 'theme-dark';
+      document.title = 'Alloy (blender-plus-plus) — Painting, NPR & Finishing in Blender';
+    } else {
+      document.body.className = 'theme-dark';
+      document.title = 'Dōri — Sound thinking. Pure-Rust DAW';
+    }
   }, [route]);
 
   useEffect(() => {
@@ -38,27 +36,36 @@ export default function App({ initialRoute }) {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const handleNavigate = (targetPath) => {
+  const handleNavigate = (targetPath, options = {}) => {
     const next = normalizeRoute(targetPath);
+    if (options.docId) {
+      setInitialDocId(options.docId);
+    }
     if (next !== route) {
       window.history.pushState({}, '', next);
       setRoute(next);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (options.hash) {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            const el = document.querySelector(options.hash);
+            el?.scrollIntoView({ behavior: 'smooth' });
+          }, 40);
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    } else if (options.hash) {
+      const el = document.querySelector(options.hash);
+      el?.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  if (route === '/us/shop/goto/store') {
-    return <ShopPage pageKey="store" onNavigate={handleNavigate} />;
+  if (route === '/docs/') {
+    return <DocsSection onNavigate={handleNavigate} initialDocId={initialDocId} />;
   }
-  if (route === '/us/shop/goto/buy_mac') {
-    return <ShopPage pageKey="buy_mac" onNavigate={handleNavigate} />;
-  }
-  if (route === '/us/shop/goto/buy_ipad') {
-    return <ShopPage pageKey="buy_ipad" onNavigate={handleNavigate} />;
-  }
-  if (route === '/in/logic-pro/') {
-    return <LogicProPage isIndia={true} onNavigate={handleNavigate} />;
+  if (route === '/alloy/') {
+    return <AlloyPage onNavigate={handleNavigate} />;
   }
 
-  return <LogicProPage isIndia={false} onNavigate={handleNavigate} />;
+  return <DouriPage onNavigate={handleNavigate} />;
 }

@@ -10,7 +10,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -21,7 +21,7 @@ body {
   line-height: 1.47059;
   font-weight: 400;
   letter-spacing: -0.022em;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 
@@ -29,6 +29,12 @@ body.theme-dark {
   background-color: var(--bg-black);
   color: var(--text-light);
   font-size: 21px;
+}
+
+body.theme-docs {
+  background-color: #0d1117;
+  color: #e6edf3;
+  font-size: 16px;
 }
 
 body.theme-light {

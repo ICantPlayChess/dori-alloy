@@ -5,28 +5,21 @@ const FOOTER_COLUMNS = [
   {
     groups: [
       {
-        title: 'Shop and Learn',
+        title: 'Dōri DAW',
         links: [
-          { label: 'Store', href: '/us/shop/goto/store' },
-          { label: 'Mac', href: '/us/shop/goto/buy_mac' },
-          { label: 'iPad', href: '/us/shop/goto/buy_ipad' },
-          { label: 'iPhone', href: '/us/shop/goto/store' },
-          { label: 'Watch', href: '/us/shop/goto/store' },
-          { label: 'Vision', href: '/us/shop/goto/store' },
-          { label: 'AirPods', href: '/us/shop/goto/store' },
-          { label: 'TV & Home', href: '/us/shop/goto/store' },
-          { label: 'AirTag', href: '/us/shop/goto/store' },
-          { label: 'Accessories', href: '/us/shop/goto/store' },
-          { label: 'Gift Cards', href: '/us/shop/goto/store' },
+          { label: 'Overview', href: '#overview', route: '/', hash: '#overview' },
+          { label: 'Tracks & Mixer', href: '#features', route: '/', hash: '#features' },
+          { label: 'Audio Engine', href: '#engine', route: '/', hash: '#engine' },
+          { label: 'DSP & Spatial', href: '#sounds', route: '/', hash: '#sounds' },
+          { label: 'Mixing & Bounce', href: '#mixing', route: '/', hash: '#mixing' },
         ],
       },
       {
-        title: 'Apple Wallet',
+        title: 'Formats & Import',
         links: [
-          { label: 'Wallet', href: '/us/shop/goto/store' },
-          { label: 'Apple Card', href: '/us/shop/goto/store' },
-          { label: 'Apple Pay', href: '/us/shop/goto/store' },
-          { label: 'Apple Cash', href: '/us/shop/goto/store' },
+          { label: '.douri Projects', href: '#sounds', route: '/', hash: '#sounds' },
+          { label: '.logicx / .band Import', href: '#sounds', route: '/', hash: '#sounds' },
+          { label: '.exs / .sfz / .sf2', href: '#sounds', route: '/', hash: '#sounds' },
         ],
       },
     ],
@@ -34,25 +27,13 @@ const FOOTER_COLUMNS = [
   {
     groups: [
       {
-        title: 'Account',
+        title: 'Alloy (Blender++)',
         links: [
-          { label: 'Manage Your Apple Account', href: '/us/shop/goto/store' },
-          { label: 'Apple Store Account', href: '/us/shop/goto/store' },
-          { label: 'iCloud.com', href: '/us/shop/goto/store' },
-        ],
-      },
-      {
-        title: 'Entertainment',
-        links: [
-          { label: 'Apple One', href: '/logic-pro/' },
-          { label: 'Apple TV', href: '/logic-pro/' },
-          { label: 'Apple Music', href: '/logic-pro/' },
-          { label: 'Apple Arcade', href: '/logic-pro/' },
-          { label: 'Apple Fitness+', href: '/logic-pro/' },
-          { label: 'Apple News+', href: '/logic-pro/' },
-          { label: 'Apple Podcasts', href: '/logic-pro/' },
-          { label: 'Apple Books', href: '/logic-pro/' },
-          { label: 'App Store', href: '/logic-pro/' },
+          { label: 'Overview', href: '/alloy/', route: '/alloy/' },
+          { label: 'Hybrid NPR Rendering', href: '/alloy/#features', route: '/alloy/', hash: '#features' },
+          { label: 'UDIM PBR Layer Stack', href: '/alloy/#features', route: '/alloy/', hash: '#features' },
+          { label: 'VSE FCPXML & Dōri Bridge', href: '/alloy/#architecture', route: '/alloy/', hash: '#architecture' },
+          { label: 'Optional FSR 4.1.1', href: '/docs/', route: '/docs/', docId: 'alloy-fsr4' },
         ],
       },
     ],
@@ -60,21 +41,13 @@ const FOOTER_COLUMNS = [
   {
     groups: [
       {
-        title: 'Apple Store',
+        title: 'Documentation',
         links: [
-          { label: 'Find a Store', href: '/us/shop/goto/store' },
-          { label: 'Genius Bar', href: '/us/shop/goto/store' },
-          { label: 'Today at Apple', href: '/us/shop/goto/store' },
-          { label: 'Group Reservations', href: '/us/shop/goto/store' },
-          { label: 'Apple Camp', href: '/us/shop/goto/store' },
-          { label: 'Apple Store App', href: '/us/shop/goto/store' },
-          { label: 'Certified Refurbished', href: '/us/shop/goto/store' },
-          { label: 'Apple Upgrade', href: '/us/shop/goto/store' },
-          { label: 'Apple Trade In', href: '/us/shop/goto/store' },
-          { label: 'Financing', href: '/us/shop/goto/store' },
-          { label: 'Carrier Deals at Apple', href: '/us/shop/goto/store' },
-          { label: 'Order Status', href: '/us/shop/goto/store' },
-          { label: 'Shopping Help', href: '/us/shop/goto/store' },
+          { label: 'Prerequisites', href: '/docs/', route: '/docs/', docId: 'prerequisites' },
+          { label: 'Building Dōri', href: '/docs/', route: '/docs/', docId: 'douri-install' },
+          { label: 'Building Alloy', href: '/docs/', route: '/docs/', docId: 'alloy-install' },
+          { label: 'Sound Libraries', href: '/docs/', route: '/docs/', docId: 'douri-config' },
+          { label: 'Troubleshooting', href: '/docs/', route: '/docs/', docId: 'troubleshooting' },
         ],
       },
     ],
@@ -82,33 +55,12 @@ const FOOTER_COLUMNS = [
   {
     groups: [
       {
-        title: 'For Business',
+        title: 'Repositories',
         links: [
-          { label: 'Apple and Business', href: '/us/shop/goto/store' },
-          { label: 'Shop for Business', href: '/us/shop/goto/store' },
-        ],
-      },
-      {
-        title: 'For Education',
-        links: [
-          { label: 'Apple and Education', href: '/us/shop/goto/store' },
-          { label: 'Shop for K-12', href: '/us/shop/goto/store' },
-          { label: 'Shop for College', href: '/us/shop/goto/store' },
-        ],
-      },
-      {
-        title: 'For Healthcare',
-        links: [
-          { label: 'Apple in Healthcare', href: '/us/shop/goto/store' },
-          { label: 'Health on Apple Watch', href: '/us/shop/goto/store' },
-          { label: 'Health Records on iPhone', href: '/us/shop/goto/store' },
-        ],
-      },
-      {
-        title: 'For Government',
-        links: [
-          { label: 'Shop for Government', href: '/us/shop/goto/store' },
-          { label: 'Shop for Veterans and Military', href: '/us/shop/goto/store' },
+          { label: 'triadwoozie/douri', href: 'https://github.com/triadwoozie/douri', external: true },
+          { label: 'Dōri Releases', href: 'https://github.com/triadwoozie/douri/releases/latest', external: true },
+          { label: 'NaMgAl-Studio/blender-plus-plus', href: 'https://github.com/NaMgAl-Studio/blender-plus-plus', external: true },
+          { label: 'Alloy Roadmap', href: 'https://github.com/NaMgAl-Studio/blender-plus-plus/blob/main/docs/ROADMAP.md', external: true },
         ],
       },
     ],
@@ -116,76 +68,79 @@ const FOOTER_COLUMNS = [
   {
     groups: [
       {
-        title: 'Apple Values',
+        title: 'Licensing & Attribution',
         links: [
-          { label: 'Accessibility', href: '/logic-pro/' },
-          { label: 'Education', href: '/logic-pro/' },
-          { label: 'Environment', href: '/logic-pro/' },
-          { label: 'Inclusion and Diversity', href: '/logic-pro/' },
-          { label: 'Privacy', href: '/logic-pro/' },
-          { label: 'Racial Equity and Justice', href: '/logic-pro/' },
-          { label: 'Supply Chain Innovation', href: '/logic-pro/' },
-        ],
-      },
-      {
-        title: 'About Apple',
-        links: [
-          { label: 'Newsroom', href: '/logic-pro/' },
-          { label: 'Apple Leadership', href: '/logic-pro/' },
-          { label: 'Career Opportunities', href: '/logic-pro/' },
-          { label: 'Investors', href: '/logic-pro/' },
-          { label: 'Ethics & Compliance', href: '/logic-pro/' },
-          { label: 'Events', href: '/logic-pro/' },
-          { label: 'Contact Apple', href: '/logic-pro/' },
+          { label: 'GPL-3.0-or-later', href: '#faq' },
+          { label: 'Third-Party Credits', href: '/docs/', route: '/docs/', docId: 'credits' },
+          { label: 'Tech Specs & FAQ', href: '#faq' },
         ],
       },
     ],
   },
 ];
 
-export default function Footer({
-  theme = 'dark',
-  breadcrumbs = ['Logic Pro'],
-  footnotes = [],
-  regionLabel = 'United States',
-  onNavigate,
-}) {
+export default function Footer({ onNavigate }) {
   const [openGroups, setOpenGroups] = useState({});
 
   const toggleGroup = (title) => {
     setOpenGroups((prev) => ({ ...prev, [title]: !prev[title] }));
   };
 
-  const handleLink = (e, href) => {
-    if (onNavigate && href.startsWith('/')) {
+  const handleLink = (e, link) => {
+    if (link.route && onNavigate) {
       e.preventDefault();
-      onNavigate(href);
+      onNavigate(link.route, { hash: link.hash, docId: link.docId });
+    } else if (link.href && link.href.startsWith('#')) {
+      const target = document.querySelector(link.href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
   return (
-    <footer className={`apple-footer theme-${theme}`} aria-label="Apple Footer">
+    <footer className="apple-footer theme-dark" aria-label="Footer">
       <div className="apple-footer-inner">
-        <h2 className="sr-only">Apple Footer</h2>
-        {footnotes.length > 0 && (
-          <section className="apple-footer-footnotes" aria-label="Footnotes">
-            {footnotes.map((note, idx) => (
-              <p key={idx}>{note}</p>
-            ))}
-          </section>
-        )}
+        <h2 className="sr-only">Footer</h2>
+        <section className="apple-footer-footnotes" aria-label="Footnotes">
+          <p>
+            1. Dōri is alpha software (v0.1.0-alpha.10). Keep backups of your .douri projects while
+            the format evolves.
+          </p>
+          <p>
+            2. Alloy (NaMgAl-Studio/blender-plus-plus) is built on a Blender 5.2.2 core; P1–P5
+            studio tools, hybrid rendering, and Dōri round-trip features are under active
+            development.
+          </p>
+          <p>
+            3. Optional FSR 4.1.1 setup uses Astyyyyy/fsr4-vk to extract weights from AMD’s Windows
+            DLL as data; neither the DLL nor generated weights are distributed with Alloy.
+          </p>
+          <p>
+            4. Dōri is an independent open-source project and is not affiliated with, sponsored by,
+            or endorsed by Apple Inc.
+          </p>
+        </section>
 
         <nav className="apple-footer-breadcrumbs" aria-label="Breadcrumbs">
           <div className="apple-footer-breadcrumbs-inner">
-            <a href="/logic-pro/" className="apple-footer-home" onClick={(e) => handleLink(e, '/logic-pro/')}>
-              
+            <a
+              href="/"
+              className="apple-footer-home"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('/');
+                }
+              }}
+            >
+              Dōri &amp; Alloy
             </a>
-            {breadcrumbs.map((crumb, idx) => (
-              <span key={idx} className="apple-footer-crumb">
-                <span className="apple-footer-sep" aria-hidden="true">›</span>
-                <span>{crumb}</span>
-              </span>
-            ))}
+            <span className="apple-footer-crumb">
+              <span className="apple-footer-sep" aria-hidden="true">›</span>
+              <span>Creative Suite</span>
+            </span>
           </div>
         </nav>
 
@@ -210,7 +165,12 @@ export default function Footer({
                     <ul className="apple-footer-group-list">
                       {grp.links.map((link) => (
                         <li key={link.label}>
-                          <a href={link.href} onClick={(e) => handleLink(e, link.href)}>
+                          <a
+                            href={link.href}
+                            target={link.external ? '_blank' : undefined}
+                            rel={link.external ? 'noreferrer' : undefined}
+                            onClick={(e) => handleLink(e, link)}
+                          >
                             {link.label}
                           </a>
                         </li>
@@ -225,31 +185,31 @@ export default function Footer({
 
         <div className="apple-footer-bottom">
           <p className="apple-footer-shop-info">
-            More ways to shop:{' '}
-            <a href="/us/shop/goto/store" onClick={(e) => handleLink(e, '/us/shop/goto/store')}>
-              Find an Apple Store
+            Source code:{' '}
+            <a href="https://github.com/triadwoozie/douri" target="_blank" rel="noreferrer">
+              github.com/triadwoozie/douri
             </a>{' '}
-            or other retailer near you. Or call 1-800-MY-APPLE (1-800-692-7753).
+            and{' '}
+            <a href="https://github.com/NaMgAl-Studio/blender-plus-plus" target="_blank" rel="noreferrer">
+              github.com/NaMgAl-Studio/blender-plus-plus
+            </a>
+            .
           </p>
           <div className="apple-footer-legal-row">
             <div className="apple-footer-copyright">
-              Copyright © 2026 Apple Inc. All rights reserved.
+              Open-Source Software · Licensed under GPL-3.0-or-later.
             </div>
-            <ul className="apple-footer-legal-links">
-              <li><a href="#privacy">Privacy Policy</a></li>
-              <li><a href="#terms">Terms of Use</a></li>
-              <li><a href="#sales">Sales and Refunds</a></li>
-              <li><a href="#legal">Legal</a></li>
-              <li><a href="#sitemap">Site Map</a></li>
-            </ul>
             <div className="apple-footer-locale">
               <a
-                href={regionLabel === 'India' ? '/logic-pro/' : '/in/logic-pro/'}
-                onClick={(e) =>
-                  handleLink(e, regionLabel === 'India' ? '/logic-pro/' : '/in/logic-pro/')
-                }
+                href="/docs/"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('/docs/');
+                  }
+                }}
               >
-                {regionLabel}
+                Documentation Guide ›
               </a>
             </div>
           </div>
