@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import GlobalNav from './GlobalNav';
 import { DOURI_USER_GUIDE_DOCS } from '../data/douriUserGuideDocs';
+import { withBase, rewriteHtmlMediaPaths } from '../utils/paths';
 import './DocsSection.css';
 
 const DOC_GROUPS = [
@@ -378,7 +379,7 @@ export default function DocsSection({ onNavigate, initialDocId }) {
                 }
               }}
               dangerouslySetInnerHTML={{
-                __html: DOURI_USER_GUIDE_DOCS[activeDoc].html,
+                __html: rewriteHtmlMediaPaths(DOURI_USER_GUIDE_DOCS[activeDoc].html),
               }}
             />
           )}
@@ -508,7 +509,7 @@ cargo fmt --all -- --check`}
               </p>
               <figure className="doc-figure">
                 <img
-                  src={"/media/douri/start-screen.webp"}
+                  src={withBase("/media/douri/start-screen.webp")}
                   alt="Start Screen with Empty Project selected and Details expanded"
                 />
                 <figcaption>Start Screen with Empty Project selected and Details expanded.</figcaption>
@@ -523,7 +524,7 @@ cargo fmt --all -- --check`}
               </p>
               <figure className="doc-figure">
                 <img
-                  src={"/media/douri/arrangement.webp"}
+                  src={withBase("/media/douri/arrangement.webp")}
                   alt="Tracks Area with ruler, track controls, and timeline regions"
                 />
                 <figcaption>Tracks Area with the ruler, track controls, and regions on the timeline.</figcaption>
@@ -538,21 +539,21 @@ cargo fmt --all -- --check`}
               </p>
               <figure className="doc-figure">
                 <img
-                  src={"/media/douri/piano-roll.webp"}
+                  src={withBase("/media/douri/piano-roll.webp")}
                   alt="Piano Roll editing with Time Quantize, Scale Quantize and velocity lane"
                 />
                 <figcaption>Piano Roll with Time Quantize, Scale Quantize, and velocity lane.</figcaption>
               </figure>
               <figure className="doc-figure">
                 <img
-                  src={"/media/douri/step-sequencer.webp"}
+                  src={withBase("/media/douri/step-sequencer.webp")}
                   alt="Dōri Step Sequencer pattern grid"
                 />
                 <figcaption>Step Sequencer with per-step velocity, probability, and repeat controls.</figcaption>
               </figure>
               <figure className="doc-figure">
                 <img
-                  src={"/media/douri/smart-tempo.webp"}
+                  src={withBase("/media/douri/smart-tempo.webp")}
                   alt="Dōri Smart Tempo beat-mapping editor"
                 />
                 <figcaption>Smart Tempo analyzer for beat-mapping and tempo adaptation.</figcaption>
@@ -579,7 +580,7 @@ cargo fmt --all -- --check`}
               </p>
               <figure className="doc-figure">
                 <img
-                  src={"/media/douri/aria-editor.webp"}
+                  src={withBase("/media/douri/aria-editor.webp")}
                   alt="Aria editor showing a vocal phrase with lyrics on notes, Inspector, and parameter lane"
                 />
                 <figcaption>Aria editor showing a vocal phrase with lyrics, Inspector, and parameter lane.</figcaption>
@@ -602,14 +603,14 @@ cargo fmt --all -- --check`}
               </h2>
               <figure className="doc-figure">
                 <img
-                  src={"/media/douri/mixer.webp"}
+                  src={withBase("/media/douri/mixer.webp")}
                   alt="Mixer with track faders, live meters, and Hall Reverb and Echo Aux returns"
                 />
                 <figcaption>Mixer with track faders, live meters, and Hall Reverb and Echo Aux returns.</figcaption>
               </figure>
               <figure className="doc-figure">
                 <img
-                  src={"/media/douri/channel-eq.webp"}
+                  src={withBase("/media/douri/channel-eq.webp")}
                   alt="8-band Channel EQ with live FFT analyzer"
                 />
                 <figcaption>8-band parametric Channel EQ with live FFT spectrum analyzer.</figcaption>
@@ -637,14 +638,14 @@ cargo fmt --all -- --check`}
               </p>
               <figure className="doc-figure">
                 <img
-                  src={"/media/douri/plugin-manager.webp"}
+                  src={withBase("/media/douri/plugin-manager.webp")}
                   alt="Plugin Manager with format and category filters and Custom Paths"
                 />
                 <figcaption>Plugin Manager with format/category filters and Custom Paths.</figcaption>
               </figure>
               <figure className="doc-figure">
                 <img
-                  src={"/media/douri/media-browser.webp"}
+                  src={withBase("/media/douri/media-browser.webp")}
                   alt="Media Browser in Miller Column View with waveform preview"
                 />
                 <figcaption>Media Browser in Miller Column View with waveform preview.</figcaption>
@@ -699,7 +700,7 @@ cargo fmt --all -- --check`}
                 <a href="#douri-crates" className="header-anchor">#</a> Crate Architecture
               </h1>
               <figure className="doc-figure">
-                <img src={"/media/douri/status.svg"} alt="Dōri status chart" />
+                <img src={withBase("/media/douri/status.svg")} alt="Dōri status chart" />
                 <figcaption>Source-counted menu entries (249/351) and roadmap items (24/40)</figcaption>
               </figure>
               <table className="doc-table">

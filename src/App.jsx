@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import DouriPage from './pages/DouriPage';
 import AlloyPage from './pages/AlloyPage';
 import DocsSection from './components/DocsSection';
+import { withBase } from './utils/paths';
 
 function normalizeRoute(path) {
   if (path && path.includes('/docs')) return '/docs/';
@@ -47,7 +48,7 @@ export default function App({ initialRoute }) {
       setInitialDocId(route === '/alloy/' ? 'alloy-install' : 'douri-guide-home');
     }
     if (next !== route) {
-      window.history.pushState({}, '', next);
+      window.history.pushState({}, '', withBase(next));
       setRoute(next);
       if (opts.hash) {
         requestAnimationFrame(() => {

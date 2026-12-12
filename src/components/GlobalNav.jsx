@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import './GlobalNav.css';
+import { withBase } from '../utils/paths';
 
 export default function GlobalNav({ activeRoute = '/', onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -13,9 +14,9 @@ export default function GlobalNav({ activeRoute = '/', onNavigate }) {
   }, []);
 
   const navItems = [
-    { label: 'Dōri', route: '/', href: '/' },
-    { label: 'Alloy', route: '/alloy/', href: '/alloy/' },
-    { label: 'Docs', route: '/docs/', href: '/docs/' },
+    { label: 'Dōri', route: '/', href: withBase('/') },
+    { label: 'Alloy', route: '/alloy/', href: withBase('/alloy/') },
+    { label: 'Docs', route: '/docs/', href: withBase('/docs/') },
   ];
 
   const handleLink = (e, item) => {

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import './LocalNav.css';
+import { withBase } from '../utils/paths';
 
 export default function LocalNav({
   title = 'Dōri',
@@ -49,7 +50,7 @@ export default function LocalNav({
             {links.map((item) => (
               <a
                 key={item.label}
-                href={item.href}
+                href={item.route ? withBase(item.href) : item.href}
                 className="local-nav-link-desktop"
                 onClick={(e) => handleLink(e, item)}
               >
@@ -84,7 +85,7 @@ export default function LocalNav({
           {links.map((item) => (
             <a
               key={item.label}
-              href={item.href}
+              href={item.route ? withBase(item.href) : item.href}
               role="menuitem"
               onClick={(e) => handleLink(e, item)}
             >

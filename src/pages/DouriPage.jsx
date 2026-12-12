@@ -3,6 +3,7 @@ import GlobalNav from '../components/GlobalNav';
 import LocalNav from '../components/LocalNav';
 import Footer from '../components/Footer';
 import { TechnicalFrame, KnowCarousel, CardCarousel } from '../components/Carousels';
+import { withBase } from '../utils/paths';
 import './DouriPage.css';
 
 const KNOW_SLIDES = [
@@ -243,13 +244,13 @@ export default function DouriPage({ onNavigate }) {
           <div className="container-content dp-hero-inner">
             <div className="dp-hero-screen-frame">
               <img
-                src={"/media/douri/tracks-and-mixer.webp"}
+                src={withBase("/media/douri/tracks-and-mixer.webp")}
                 alt="Dōri: Tracks area with MIDI and audio regions, the Library, inspector and Mixer"
                 className="dp-hero-screenshot"
               />
             </div>
             <div className="dp-hero-badge">
-              <img src={"/media/douri/logo.png"} alt="Dōri logo" width="64" height="64" className="dp-hero-logo" />
+              <img src={withBase("/media/douri/logo.png")} alt="Dōri logo" width="64" height="64" className="dp-hero-logo" />
             </div>
             <h1 className="dp-hero-eyebrow">Dōri</h1>
             <h2 className="dp-hero-headline">Faster than sound.</h2>
@@ -286,7 +287,7 @@ export default function DouriPage({ onNavigate }) {
               </div>
               <div className="dp-suite-actions">
                 <a
-                  href="/alloy/"
+                  href={withBase("/alloy/")}
                   className="dp-suite-btn-primary"
                   onClick={(e) => {
                     e.preventDefault();
@@ -296,7 +297,7 @@ export default function DouriPage({ onNavigate }) {
                   Explore Alloy ›
                 </a>
                 <a
-                  href="/docs/"
+                  href={withBase("/docs/")}
                   className="dp-suite-btn-ghost"
                   onClick={(e) => {
                     e.preventDefault();
@@ -342,7 +343,7 @@ export default function DouriPage({ onNavigate }) {
             <div className="dp-monitor-showcase">
               <div className="dp-monitor-bezel">
                 <img
-                  src={"/media/douri/playback.webp"}
+                  src={withBase("/media/douri/playback.webp")}
                   alt="Dōri Playback with live channel meters in the Mixer"
                   className="dp-monitor-img"
                 />
@@ -389,7 +390,7 @@ export default function DouriPage({ onNavigate }) {
             </div>
             <div className="dp-split-visual">
               <img
-                src={"/media/douri/status.svg"}
+                src={withBase("/media/douri/status.svg")}
                 alt="Dōri menu entries and roadmap status chart"
                 className="dp-split-img"
               />
@@ -430,7 +431,7 @@ export default function DouriPage({ onNavigate }) {
                 <article key={card.title} className="dp-feature-card dp-mixing-card">
                   {card.img ? (
                     <div className="dp-card-media">
-                      <img src={card.img} alt={card.alt} />
+                      <img src={withBase(card.img)} alt={card.alt} />
                     </div>
                   ) : (
                     <TechnicalFrame techTag={card.techTag} lines={card.lines} />
@@ -468,7 +469,7 @@ export default function DouriPage({ onNavigate }) {
                 <h3>User Guide</h3>
                 <p>Complete 9-chapter Dōri User Guide covering Aria vocals, Stem Splitter, Surround mixing, .otio sync, and shortcuts.</p>
                 <a
-                  href="/docs/"
+                  href={withBase("/docs/")}
                   className="link-blue"
                   onClick={(e) => {
                     e.preventDefault();

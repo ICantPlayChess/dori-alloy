@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './Footer.css';
+import { withBase } from '../utils/paths';
 
 const FOOTER_COLUMNS = [
   {
@@ -126,7 +127,7 @@ export default function Footer({ onNavigate }) {
         <nav className="apple-footer-breadcrumbs" aria-label="Breadcrumbs">
           <div className="apple-footer-breadcrumbs-inner">
             <a
-              href="/"
+              href={withBase('/')}
               className="apple-footer-home"
               onClick={(e) => {
                 if (onNavigate) {
@@ -166,7 +167,7 @@ export default function Footer({ onNavigate }) {
                       {grp.links.map((link) => (
                         <li key={link.label}>
                           <a
-                            href={link.href}
+                            href={link.external ? link.href : withBase(link.href)}
                             target={link.external ? '_blank' : undefined}
                             rel={link.external ? 'noreferrer' : undefined}
                             onClick={(e) => handleLink(e, link)}
@@ -201,7 +202,7 @@ export default function Footer({ onNavigate }) {
             </div>
             <div className="apple-footer-locale">
               <a
-                href="/docs/"
+                href={withBase('/docs/')}
                 onClick={(e) => {
                   if (onNavigate) {
                     e.preventDefault();

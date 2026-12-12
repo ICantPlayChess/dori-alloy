@@ -2,6 +2,7 @@ import { useState } from 'react';
 import GlobalNav from '../components/GlobalNav';
 import LocalNav from '../components/LocalNav';
 import Footer from '../components/Footer';
+import { withBase } from '../utils/paths';
 import { KnowCarousel, CardCarousel } from '../components/Carousels';
 import './DouriPage.css';
 
@@ -322,7 +323,7 @@ export default function AlloyPage({ onNavigate }) {
                 <h3>Documentation</h3>
                 <p>Prerequisites, bpp-ffi header generation, FSR 4.1.1 setup, and Vulkan requirements.</p>
                 <a
-                  href="/docs/"
+                  href={withBase('/docs/')}
                   className="link-blue"
                   onClick={(e) => {
                     e.preventDefault();

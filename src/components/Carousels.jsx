@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { withBase } from '../utils/paths';
 
 export function TechnicalFrame({ techTag, lines }) {
   return (
@@ -199,7 +200,7 @@ export function KnowCarousel({ slides, variant = 'media' }) {
               </div>
             ) : (
               <>
-                <img src={slide.src} alt={slide.alt} className="dp-know-img" draggable={false} />
+                <img src={withBase(slide.src)} alt={slide.alt} className="dp-know-img" draggable={false} />
                 <div className="dp-know-scrim" />
               </>
             )}
@@ -363,7 +364,7 @@ export function CardCarousel({ cards }) {
           <article key={card.title} className="dp-feature-card">
             {card.img ? (
               <div className="dp-card-media">
-                <img src={card.img} alt={card.alt || card.title} />
+                <img src={withBase(card.img)} alt={card.alt || card.title} />
               </div>
             ) : (
               <TechnicalFrame techTag={card.techTag} lines={card.lines} />
