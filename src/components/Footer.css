@@ -93,7 +93,7 @@
 }
 
 .apple-footer-shop-info a {
-  color: #2997ff;
+  color: var(--text-link-dark, #d08775);
   text-decoration: underline;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .apple-footer-locale a {
-  color: #2997ff;
+  color: var(--text-link-dark, #d08775);
 }
 
 .apple-footer-locale a:hover {

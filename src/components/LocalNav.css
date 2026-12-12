@@ -44,7 +44,7 @@
 }
 
 .local-nav-link-desktop:hover {
-  color: #2997ff;
+  color: var(--accent-primary, #d08775);
 }
 
 .local-nav-chevron-btn {
@@ -60,24 +60,26 @@
 }
 
 .local-nav-chevron-btn.is-open {
-  border-color: #0071e3;
+  border-color: var(--accent-primary, #d08775);
 }
 
 .local-nav-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #0071e3;
+  background-color: var(--bg-accent-blue, #b55d47);
   color: #ffffff;
   font-size: 12px;
   line-height: 1;
   padding: 6px 12px;
   border-radius: 980px;
   white-space: nowrap;
+  transition: background-color 0.18s ease, transform 0.15s ease;
 }
 
 .local-nav-cta:hover {
-  background-color: #0077ed;
+  background-color: var(--bg-accent-blue-hover, #c96d57);
+  transform: translateY(-0.5px);
 }
 
 .local-nav-mobile-tray {

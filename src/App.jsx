@@ -21,10 +21,12 @@ export default function App({ initialRoute }) {
       document.title = 'Dōri & Alloy Install Guide — Documentation';
     } else if (route === '/alloy/') {
       document.body.className = 'theme-dark';
-      document.title = 'Alloy (blender-plus-plus) — Painting, NPR & Finishing in Blender';
+      document.documentElement.dataset.brand = 'alloy';
+      document.title = 'Alloy — Painting, NPR & Finishing in Blender';
     } else {
       document.body.className = 'theme-dark';
-      document.title = 'Dōri — Sound thinking. Pure-Rust DAW';
+      document.documentElement.dataset.brand = 'douri';
+      document.title = 'Dōri — Faster than sound. Pure-Rust DAW';
     }
   }, [route]);
 
@@ -38,24 +40,27 @@ export default function App({ initialRoute }) {
 
   const handleNavigate = (targetPath, options = {}) => {
     const next = normalizeRoute(targetPath);
-    if (options.docId) {
-      setInitialDocId(options.docId);
+    const opts = typeof options === 'string' ? { docId: options } : options;
+    if (opts.docId) {
+      setInitialDocId(opts.docId);
+    } else if (next === '/docs/') {
+      setInitialDocId(route === '/alloy/' ? 'alloy-install' : 'douri-guide-home');
     }
     if (next !== route) {
       window.history.pushState({}, '', next);
       setRoute(next);
-      if (options.hash) {
+      if (opts.hash) {
         requestAnimationFrame(() => {
           setTimeout(() => {
-            const el = document.querySelector(options.hash);
+            const el = document.querySelector(opts.hash);
             el?.scrollIntoView({ behavior: 'smooth' });
           }, 40);
         });
       } else {
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
-    } else if (options.hash) {
-      const el = document.querySelector(options.hash);
+    } else if (opts.hash) {
+      const el = document.querySelector(opts.hash);
       el?.scrollIntoView({ behavior: 'smooth' });
     }
   };

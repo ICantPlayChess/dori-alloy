@@ -1,20 +1,35 @@
 import { useState, useEffect } from 'react';
+import GlobalNav from './GlobalNav';
+import { DOURI_USER_GUIDE_DOCS } from '../data/douriUserGuideDocs';
 import './DocsSection.css';
 
 const DOC_GROUPS = [
   {
-    title: 'Dōri (triadwoozie/douri)',
+    title: 'Dōri User Guide',
     items: [
-      { id: 'prerequisites', label: 'Prerequisites' },
+      { id: 'douri-guide-home', label: 'User Guide Home' },
+      { id: 'douri-getting-started', label: 'Getting Started' },
+      { id: 'douri-recording', label: 'Recording & Arrangement' },
+      { id: 'douri-midi', label: 'Piano Roll, Step Sequencer & Instruments' },
+      { id: 'douri-mixing', label: 'Mixing, Routing & Effects' },
+      { id: 'douri-aria', label: 'Creating Vocals with Aria' },
+      { id: 'douri-plugins', label: 'Using Third-Party Plugins' },
+      { id: 'douri-files', label: 'File Browser, Projects & Export' },
+      { id: 'douri-shortcuts', label: 'Keyboard Shortcuts & Formats' },
+    ],
+  },
+  {
+    title: 'Dōri Source & Architecture',
+    items: [
+      { id: 'prerequisites', label: 'Build Prerequisites' },
       { id: 'douri-install', label: 'Building Dōri from Source' },
-      { id: 'douri-workflows', label: 'Tracks, Piano Roll & Mixer' },
       { id: 'douri-config', label: 'Audio Backends & Sound Libraries' },
       { id: 'douri-crates', label: 'Crate Architecture' },
       { id: 'credits', label: 'Credits & Licenses' },
     ],
   },
   {
-    title: 'Alloy (blender-plus-plus)',
+    title: 'Alloy (NaMgAl-Studio/Alloy)',
     items: [
       { id: 'alloy-install', label: 'Building Alloy (Blender++)' },
       { id: 'alloy-roadmap', label: 'P1–P5 Architecture & Roadmap' },
@@ -27,6 +42,15 @@ const DOC_GROUPS = [
 const FLAT_DOCS = DOC_GROUPS.flatMap((g) => g.items);
 
 const TOC_MAP = {
+  "douri-guide-home": [{"id": "dori-user-guide", "label": "D\u014dri user guide"}, {"id": "start-a-song", "label": "Start a song"}, {"id": "find-a-workflow", "label": "Find a workflow"}, {"id": "user-reference", "label": "User reference"}, {"id": "system-requirements", "label": "System requirements"}],
+  "douri-getting-started": [{"id": "getting-started-and-your-first-session", "label": "Getting started and your first session"}, {"id": "launch-dori", "label": "Launch D\u014dri"}, {"id": "create-or-open-a-project", "label": "Create or open a project"}, {"id": "tour-the-workspace", "label": "Tour the workspace"}, {"id": "play-your-first-loop", "label": "Play your first loop"}],
+  "douri-recording": [{"id": "recording-and-arrangement", "label": "Recording and arrangement"}, {"id": "record-audio", "label": "Record audio"}, {"id": "record-midi", "label": "Record MIDI"}, {"id": "zoom-and-snap", "label": "Zoom and snap"}, {"id": "edit-regions", "label": "Edit regions"}, {"id": "repeat-a-section-and-mark-the-song", "label": "Repeat a section and mark the song"}, {"id": "chord-track-and-session-players", "label": "Chord Track and Session Players"}, {"id": "launch-live-loops-cells", "label": "Launch Live Loops cells"}, {"id": "fit-a-recording-to-the-song", "label": "Fit a recording to the song"}],
+  "douri-midi": [{"id": "piano-roll-step-sequencer-and-instruments", "label": "Piano Roll, Step Sequencer, and instruments"}, {"id": "choose-an-instrument", "label": "Choose an instrument"}, {"id": "write-and-edit-notes-in-the-piano-roll", "label": "Write and edit notes in the Piano Roll"}, {"id": "inspect-midi-events-or-read-a-score", "label": "Inspect MIDI events or read a score"}, {"id": "build-a-pattern-in-the-step-sequencer", "label": "Build a pattern in the Step Sequencer"}, {"id": "bring-in-or-share-midi", "label": "Bring in or share MIDI"}],
+  "douri-mixing": [{"id": "mixing-routing-and-effects", "label": "Mixing, routing, and effects"}, {"id": "balance-the-tracks", "label": "Balance the tracks"}, {"id": "monitor-in-surround", "label": "Monitor in surround"}, {"id": "route-a-bus-or-add-a-send", "label": "Route a bus or add a send"}, {"id": "make-a-change-over-time", "label": "Make a change over time"}, {"id": "shape-the-sound-with-built-in-effects", "label": "Shape the sound with built-in effects"}],
+  "douri-aria": [{"id": "creating-vocals-with-aria", "label": "Creating vocals with Aria"}, {"id": "start-a-vocal-part", "label": "Start a vocal part"}, {"id": "install-and-select-a-voicebank", "label": "Install and select a voicebank"}, {"id": "enter-lyrics-and-fix-pronunciation", "label": "Enter lyrics and fix pronunciation"}, {"id": "shape-pitch-vibrato-and-timing", "label": "Shape pitch, vibrato, and timing"}, {"id": "shape-expression-and-write-a-harmony", "label": "Shape expression and write a harmony"}, {"id": "import-or-export-a-vocal-sequence", "label": "Import or export a vocal sequence"}],
+  "douri-plugins": [{"id": "using-third-party-plugins", "label": "Using third-party plugins"}, {"id": "add-a-scan-folder", "label": "Add a scan folder"}, {"id": "load-an-instrument-or-effect", "label": "Load an instrument or effect"}, {"id": "open-and-use-a-plugin-window", "label": "Open and use a plugin window"}],
+  "douri-files": [{"id": "file-browser-projects-and-audio-export", "label": "File Browser, projects, and audio export"}, {"id": "find-and-audition-files", "label": "Find and audition files"}, {"id": "import-and-place-media", "label": "Import and place media"}, {"id": "exchange-timelines", "label": "Exchange timelines"}, {"id": "save-user-loops-and-bookmarks", "label": "Save User Loops and bookmarks"}, {"id": "use-tagged-loops-with-smart-tempo", "label": "Use tagged loops with Smart Tempo"}, {"id": "import-sample-packs", "label": "Import sample packs"}, {"id": "open-save-and-recover-projects", "label": "Open, save, and recover projects"}, {"id": "bounce-a-mix-to-wav", "label": "Bounce a mix to WAV"}, {"id": "export-tracks-and-stems", "label": "Export tracks and stems"}, {"id": "set-up-external-controllers", "label": "Set up external controllers"}],
+  "douri-shortcuts": [{"id": "keyboard-shortcuts-and-supported-formats", "label": "Keyboard shortcuts and supported formats"}, {"id": "default-keyboard-shortcuts", "label": "Default keyboard shortcuts"}, {"id": "supported-formats", "label": "Supported formats"}],
   prerequisites: [
     { id: 'prerequisites', label: 'Prerequisites' },
     { id: 'os-packages', label: 'OS Audio & Vulkan Packages' },
@@ -43,9 +67,10 @@ const TOC_MAP = {
     { id: 'ffi-headers', label: 'Regenerating bpp-ffi Headers' },
   ],
   'douri-workflows': [
-    { id: 'douri-workflows', label: 'Tracks, Piano Roll & Mixer' },
-    { id: 'tracks-mixer', label: 'Tracks Area & Inspector' },
-    { id: 'piano-roll-view', label: 'Piano Roll & Live Meters' },
+    { id: 'douri-workflows', label: 'Recording, Piano Roll & Step Sequencer' },
+    { id: 'start-screen-view', label: 'Start Screen & First Session' },
+    { id: 'tracks-mixer', label: 'Tracks Area & Take Folders' },
+    { id: 'piano-roll-view', label: 'Piano Roll, Step Sequencer & Smart Tempo' },
   ],
   'douri-config': [
     { id: 'douri-config', label: 'Audio Backends & Sound Libraries' },
@@ -154,17 +179,29 @@ function OsCommandTabs() {
   );
 }
 
+const getSuiteForDoc = (docId) => {
+  if (!docId) return 'douri';
+  return docId.startsWith('alloy-') || docId === 'troubleshooting' ? 'alloy' : 'douri';
+};
+
 export default function DocsSection({ onNavigate, initialDocId }) {
-  const [activeDoc, setActiveDoc] = useState(initialDocId || 'prerequisites');
+  const [docSuite, setDocSuite] = useState(() => getSuiteForDoc(initialDocId));
+  const [activeDoc, setActiveDoc] = useState(initialDocId || 'douri-guide-home');
   const [openGroups, setOpenGroups] = useState({
-    'Dōri (triadwoozie/douri)': true,
-    'Alloy (blender-plus-plus)': true,
+    'Dōri User Guide': true,
+    'Dōri Source & Architecture': true,
+    'Alloy (NaMgAl-Studio/Alloy)': true,
   });
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [filterText, setFilterText] = useState('');
 
   useEffect(() => {
+    document.documentElement.dataset.brand = docSuite === 'alloy' ? 'alloy' : 'douri';
+  }, [docSuite]);
+
+  useEffect(() => {
     if (initialDocId) {
+      setDocSuite(getSuiteForDoc(initialDocId));
       setActiveDoc(initialDocId);
     }
   }, [initialDocId]);
@@ -178,9 +215,20 @@ export default function DocsSection({ onNavigate, initialDocId }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [sidebarOpen]);
 
-  const currentIdx = FLAT_DOCS.findIndex((d) => d.id === activeDoc);
-  const prevDoc = currentIdx > 0 ? FLAT_DOCS[currentIdx - 1] : null;
-  const nextDoc = currentIdx < FLAT_DOCS.length - 1 ? FLAT_DOCS[currentIdx + 1] : null;
+  const visibleGroups = docSuite === 'alloy' ? [DOC_GROUPS[2]] : [DOC_GROUPS[0], DOC_GROUPS[1]];
+  const visibleFlatDocs = visibleGroups.flatMap((g) => g.items);
+
+  const switchSuite = (suite) => {
+    setDocSuite(suite);
+    setFilterText('');
+    setActiveDoc(suite === 'alloy' ? 'alloy-install' : 'douri-guide-home');
+    setSidebarOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const currentIdx = visibleFlatDocs.findIndex((d) => d.id === activeDoc);
+  const prevDoc = currentIdx > 0 ? visibleFlatDocs[currentIdx - 1] : null;
+  const nextDoc = currentIdx >= 0 && currentIdx < visibleFlatDocs.length - 1 ? visibleFlatDocs[currentIdx + 1] : null;
   const tocItems = TOC_MAP[activeDoc] || [];
 
   const toggleGroup = (title) => {
@@ -194,7 +242,8 @@ export default function DocsSection({ onNavigate, initialDocId }) {
   };
 
   return (
-    <div className="docs-shell">
+    <div className="docs-shell" data-brand={docSuite === 'alloy' ? 'alloy' : 'douri'}>
+      <GlobalNav activeRoute="/docs/" onNavigate={onNavigate} />
       {/* Top VuePress-style Navbar */}
       <header className="docs-topbar">
         <div className="docs-topbar-left">
@@ -206,58 +255,50 @@ export default function DocsSection({ onNavigate, initialDocId }) {
           >
             ☰
           </button>
-          <a
-            href="/"
-            className="docs-brand"
-            onClick={(e) => {
-              if (onNavigate) {
-                e.preventDefault();
-                onNavigate('/');
-              }
-            }}
-          >
-            Dōri &amp; Alloy Install Guide
-          </a>
+          <span className="docs-brand">
+            {docSuite === 'alloy' ? 'Alloy Docs' : 'Dōri Docs'}
+          </span>
+          <div className="docs-suite-switch" role="tablist" aria-label="Documentation suite">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={docSuite === 'douri'}
+              className={`docs-suite-btn ${docSuite === 'douri' ? 'is-active' : ''}`}
+              onClick={() => switchSuite('douri')}
+            >
+              Dōri
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={docSuite === 'alloy'}
+              className={`docs-suite-btn ${docSuite === 'alloy' ? 'is-active' : ''}`}
+              onClick={() => switchSuite('alloy')}
+            >
+              Alloy
+            </button>
+          </div>
         </div>
 
         <div className="docs-topbar-right">
           <input
             type="search"
             className="docs-search-input"
-            placeholder="Search guide..."
+            placeholder={docSuite === 'alloy' ? 'Search Alloy docs...' : 'Search Dōri docs...'}
             aria-label="Search documentation"
             value={filterText}
             onChange={(e) => setFilterText(e.target.value)}
           />
           <nav className="docs-top-links" aria-label="Guide links">
-            <a
-              href="/"
-              onClick={(e) => {
-                if (onNavigate) {
-                  e.preventDefault();
-                  onNavigate('/');
-                }
-              }}
-            >
-              Dōri
-            </a>
-            <a
-              href="/alloy/"
-              onClick={(e) => {
-                if (onNavigate) {
-                  e.preventDefault();
-                  onNavigate('/alloy/');
-                }
-              }}
-            >
-              Alloy
-            </a>
-            <a href="https://github.com/triadwoozie/douri" target="_blank" rel="noreferrer">
-              Dōri GitHub ↗
-            </a>
-            <a href="https://github.com/NaMgAl-Studio/blender-plus-plus" target="_blank" rel="noreferrer">
-              Alloy GitHub ↗
-            </a>
+            {docSuite === 'douri' ? (
+              <a href="https://github.com/triadwoozie/douri" target="_blank" rel="noreferrer">
+                Dōri GitHub ↗
+              </a>
+            ) : (
+              <a href="https://github.com/NaMgAl-Studio/Alloy" target="_blank" rel="noreferrer">
+                Alloy GitHub ↗
+              </a>
+            )}
           </nav>
         </div>
       </header>
@@ -266,11 +307,15 @@ export default function DocsSection({ onNavigate, initialDocId }) {
         {/* Left Collapsible Sidebar (#f6f8fa) */}
         <aside className={`docs-sidebar ${sidebarOpen ? 'is-open' : ''}`} aria-label="Guide navigation">
           <ul className="docs-sidebar-groups">
-            {DOC_GROUPS.map((group) => {
+            {visibleGroups.map((group) => {
               const isOpen = !!openGroups[group.title];
-              const filteredItems = group.items.filter((item) =>
-                item.label.toLowerCase().includes(filterText.toLowerCase())
-              );
+              const q = filterText.trim().toLowerCase();
+              const filteredItems = group.items.filter((item) => {
+                if (!q) return true;
+                if (item.label.toLowerCase().includes(q)) return true;
+                const full = DOURI_USER_GUIDE_DOCS[item.id];
+                return full ? full.searchText.includes(q) : false;
+              });
               if (filterText && filteredItems.length === 0) return null;
 
               return (
@@ -309,6 +354,34 @@ export default function DocsSection({ onNavigate, initialDocId }) {
 
         {/* Center Article */}
         <main className="docs-content">
+          {DOURI_USER_GUIDE_DOCS[activeDoc] && (
+            <article
+              className="doc-article"
+              onClick={(e) => {
+                const a = e.target.closest('a[data-doc-id]');
+                if (a) {
+                  e.preventDefault();
+                  const nextId = a.getAttribute('data-doc-id');
+                  const hash = a.getAttribute('data-doc-hash');
+                  setActiveDoc(nextId);
+                  setSidebarOpen(false);
+                  if (hash) {
+                    requestAnimationFrame(() => {
+                      setTimeout(() => {
+                        const el = document.querySelector(hash);
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      }, 40);
+                    });
+                  } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }
+              }}
+              dangerouslySetInnerHTML={{
+                __html: DOURI_USER_GUIDE_DOCS[activeDoc].html,
+              }}
+            />
+          )}
           {activeDoc === 'prerequisites' && (
             <article className="doc-article">
               <h1 id="prerequisites">
@@ -316,7 +389,7 @@ export default function DocsSection({ onNavigate, initialDocId }) {
               </h1>
               <p>
                 Before building <strong>Dōri</strong> (<code>triadwoozie/douri</code>) or{' '}
-                <strong>Alloy</strong> (<code>NaMgAl-Studio/blender-plus-plus</code>), confirm your
+                <strong>Alloy</strong> (<code>NaMgAl-Studio/Alloy</code>), confirm your
                 system has the required audio headers, Rust toolchain, and Vulkan support.
               </p>
 
@@ -401,8 +474,8 @@ cargo xtask check                # fmt, clippy, workspace tests, and rt-check`}
               </h2>
               <CodeBlock
                 lang="sh"
-                code={`git clone https://github.com/NaMgAl-Studio/blender-plus-plus.git
-cd blender-plus-plus/extern/bpp_rust
+                code={`git clone https://github.com/NaMgAl-Studio/Alloy.git
+cd Alloy/extern/bpp_rust
 cargo check --workspace
 cargo test --workspace
 cargo fmt --all -- --check`}
@@ -424,40 +497,175 @@ cargo fmt --all -- --check`}
           {activeDoc === 'douri-workflows' && (
             <article className="doc-article">
               <h1 id="douri-workflows">
-                <a href="#douri-workflows" className="header-anchor">#</a> Tracks, Piano Roll &amp; Mixer
+                <a href="#douri-workflows" className="header-anchor">#</a> Recording, Piano Roll &amp; Step Sequencer
               </h1>
-              <h2 id="tracks-mixer">
-                <a href="#tracks-mixer" className="header-anchor">#</a> Tracks Area &amp; Inspector
+              <h2 id="start-screen-view">
+                <a href="#start-screen-view" className="header-anchor">#</a> Start Screen &amp; First Session
               </h2>
               <p>
-                Dōri organizes Audio, Instrument, Drummer, Pattern, Aux, VCA, Folder, and External
-                MIDI tracks alongside the Library, Track Inspector, and 64-bit Mixer:
+                Choose <strong>Empty Project</strong> on the Start Screen, expand <strong>Details</strong> to
+                set starting tempo and time signature, and save as a <code>.douri</code> project bundle.
               </p>
               <figure className="doc-figure">
                 <img
-                  src="/media/douri/tracks-and-mixer.webp"
-                  alt="Dōri Tracks area with MIDI and audio regions, Library, Inspector and Mixer"
+                  src={"/media/douri/start-screen.webp"}
+                  alt="Start Screen with Empty Project selected and Details expanded"
                 />
-                <figcaption>Tracks area with MIDI and audio regions, Library, Inspector and Mixer</figcaption>
+                <figcaption>Start Screen with Empty Project selected and Details expanded.</figcaption>
+              </figure>
+
+              <h2 id="tracks-mixer">
+                <a href="#tracks-mixer" className="header-anchor">#</a> Tracks Area &amp; Take Folders
+              </h2>
+              <p>
+                Arm Audio, Software Instrument, or Aria Vocal tracks, record overlapping cycle passes
+                into a <strong>Take Folder</strong>, and drag across lanes with Quick-Swipe Comping.
+              </p>
+              <figure className="doc-figure">
+                <img
+                  src={"/media/douri/arrangement.webp"}
+                  alt="Tracks Area with ruler, track controls, and timeline regions"
+                />
+                <figcaption>Tracks Area with the ruler, track controls, and regions on the timeline.</figcaption>
               </figure>
 
               <h2 id="piano-roll-view">
-                <a href="#piano-roll-view" className="header-anchor">#</a> Piano Roll &amp; Live Meters
+                <a href="#piano-roll-view" className="header-anchor">#</a> Piano Roll, Step Sequencer &amp; Smart Tempo
+              </h2>
+              <p>
+                Edit MIDI notes with Time Quantize, Scale Quantize, and velocity lanes in the Piano
+                Roll, program drum patterns in the Step Sequencer, or beat-map live audio with Smart Tempo.
+              </p>
+              <figure className="doc-figure">
+                <img
+                  src={"/media/douri/piano-roll.webp"}
+                  alt="Piano Roll editing with Time Quantize, Scale Quantize and velocity lane"
+                />
+                <figcaption>Piano Roll with Time Quantize, Scale Quantize, and velocity lane.</figcaption>
+              </figure>
+              <figure className="doc-figure">
+                <img
+                  src={"/media/douri/step-sequencer.webp"}
+                  alt="Dōri Step Sequencer pattern grid"
+                />
+                <figcaption>Step Sequencer with per-step velocity, probability, and repeat controls.</figcaption>
+              </figure>
+              <figure className="doc-figure">
+                <img
+                  src={"/media/douri/smart-tempo.webp"}
+                  alt="Dōri Smart Tempo beat-mapping editor"
+                />
+                <figcaption>Smart Tempo analyzer for beat-mapping and tempo adaptation.</figcaption>
+              </figure>
+            </article>
+          )}
+
+          {false && activeDoc === 'douri-aria' && (
+            <article className="doc-article">
+              <h1 id="douri-aria">
+                <a href="#douri-aria" className="header-anchor">#</a> Aria Vocal Synthesis
+              </h1>
+              <p>
+                Aria sings the notes and lyrics you write using sample-based <code>oto.ini</code>{' '}
+                voicebanks (<code>.zip</code> / <code>.uar</code> archives or unpacked folders).
+              </p>
+              <h2 id="aria-voicebanks">
+                <a href="#aria-voicebanks" className="header-anchor">#</a> Voicebanks &amp; Lyrics
+              </h2>
+              <p>
+                Create an <strong>Aria</strong> track from <strong>Create New Track → MIDI → Vocal</strong>,
+                install a sample-based voicebank via <strong>Window → Aria</strong>, draw notes with
+                the Pencil Tool, and enter lyrics or explicit phonemes directly on each note.
+              </p>
+              <figure className="doc-figure">
+                <img
+                  src={"/media/douri/aria-editor.webp"}
+                  alt="Aria editor showing a vocal phrase with lyrics on notes, Inspector, and parameter lane"
+                />
+                <figcaption>Aria editor showing a vocal phrase with lyrics, Inspector, and parameter lane.</figcaption>
+              </figure>
+            </article>
+          )}
+
+          {false && activeDoc === 'douri-mixing' && (
+            <article className="doc-article">
+              <h1 id="douri-mixing">
+                <a href="#douri-mixing" className="header-anchor">#</a> Mixing, Channel EQ &amp; Metering
+              </h1>
+              <p>
+                Open the 64-bit Mixer (<code>X</code>) to balance channel faders, route Aux sends
+                to Hall Reverb or Echo, shape tone with the 8-band Channel EQ, and check LUFS /
+                True Peak with MultiMeter.
+              </p>
+              <h2 id="channel-eq-view">
+                <a href="#channel-eq-view" className="header-anchor">#</a> 8-Band Channel EQ &amp; Mixer
               </h2>
               <figure className="doc-figure">
                 <img
-                  src="/media/douri/piano-roll.webp"
-                  alt="Piano Roll editing with Time Quantize, Scale Quantize and velocity lane"
+                  src={"/media/douri/mixer.webp"}
+                  alt="Mixer with track faders, live meters, and Hall Reverb and Echo Aux returns"
                 />
-                <figcaption>Piano Roll editing with Time Quantize, Scale Quantize and velocity lane</figcaption>
+                <figcaption>Mixer with track faders, live meters, and Hall Reverb and Echo Aux returns.</figcaption>
               </figure>
               <figure className="doc-figure">
                 <img
-                  src="/media/douri/playback.webp"
-                  alt="Playback with live channel meters in the Mixer"
+                  src={"/media/douri/channel-eq.webp"}
+                  alt="8-band Channel EQ with live FFT analyzer"
                 />
-                <figcaption>Playback with live channel meters in the Mixer</figcaption>
+                <figcaption>8-band parametric Channel EQ with live FFT spectrum analyzer.</figcaption>
               </figure>
+            </article>
+          )}
+
+          {false && activeDoc === 'douri-plugins' && (
+            <article className="doc-article">
+              <h1 id="douri-plugins">
+                <a href="#douri-plugins" className="header-anchor">#</a> Plugins, Media Browser &amp; Shortcuts
+              </h1>
+              <p>
+                Host 64-bit VST3, CLAP, LADSPA, LV2 (effects), and AU plugins, audition loops in
+                the Media Browser, and navigate fast with Logic-inspired keyboard shortcuts.
+              </p>
+              <h2 id="plugin-manager-view">
+                <a href="#plugin-manager-view" className="header-anchor">#</a> Plugin Manager &amp; Media Browser
+              </h2>
+              <p>
+                Open <strong>Window → Plugin Manager</strong> to add custom scan folders, filter by
+                format or manufacturer, and retry failed plugins. Use <strong>Media Browser</strong> in
+                Miller Column or List view to preview samples and drag <code>.sfz</code> or WAV files
+                straight onto tracks.
+              </p>
+              <figure className="doc-figure">
+                <img
+                  src={"/media/douri/plugin-manager.webp"}
+                  alt="Plugin Manager with format and category filters and Custom Paths"
+                />
+                <figcaption>Plugin Manager with format/category filters and Custom Paths.</figcaption>
+              </figure>
+              <figure className="doc-figure">
+                <img
+                  src={"/media/douri/media-browser.webp"}
+                  alt="Media Browser in Miller Column View with waveform preview"
+                />
+                <figcaption>Media Browser in Miller Column View with waveform preview.</figcaption>
+              </figure>
+              <div className="doc-table-wrap">
+                <table className="doc-table">
+                  <thead>
+                    <tr>
+                      <th>Action</th>
+                      <th>Shortcut</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>New / Open / Save Project</td><td><code>Ctrl+N</code> / <code>Ctrl+O</code> / <code>Ctrl+S</code></td></tr>
+                    <tr><td>Command Finder</td><td><code>Ctrl+Shift+P</code></td></tr>
+                    <tr><td>Inspector / Library / Mixer</td><td><code>I</code> / <code>Y</code> / <code>X</code></td></tr>
+                    <tr><td>Selected Region Editor / Piano Roll</td><td><code>E</code> / <code>P</code></td></tr>
+                    <tr><td>Musical Typing</td><td><code>Ctrl+K</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
             </article>
           )}
 
@@ -491,8 +699,8 @@ cargo fmt --all -- --check`}
                 <a href="#douri-crates" className="header-anchor">#</a> Crate Architecture
               </h1>
               <figure className="doc-figure">
-                <img src="/media/douri/status.svg" alt="Dōri status chart" />
-                <figcaption>Source-counted menu entries (241/346) and roadmap items (21/34)</figcaption>
+                <img src={"/media/douri/status.svg"} alt="Dōri status chart" />
+                <figcaption>Source-counted menu entries (249/351) and roadmap items (24/40)</figcaption>
               </figure>
               <table className="doc-table">
                 <thead>
@@ -640,3 +848,5 @@ cargo run -p bpp-xtask -- setup-fsr4 "/path/to/amd_fidelityfx_upscaler_dx12.dll"
     </div>
   );
 }
+
+

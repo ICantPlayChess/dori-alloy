@@ -30,15 +30,6 @@ export default function GlobalNav({ activeRoute = '/', onNavigate }) {
     <div className="global-nav-wrapper theme-dark">
       <nav className="global-nav" aria-label="Global">
         <div className="global-nav-inner">
-          <a
-            href="/"
-            className="global-nav-logo"
-            aria-label="Dōri Home"
-            onClick={(e) => handleLink(e, { route: '/' })}
-          >
-            <img src="/media/douri/logo.png" alt="" width="18" height="18" className="gn-logo-img" />
-          </a>
-
           <ul className="global-nav-list">
             {navItems.map((item) => (
               <li key={item.label} className="global-nav-item">

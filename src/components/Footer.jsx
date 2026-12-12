@@ -59,8 +59,8 @@ const FOOTER_COLUMNS = [
         links: [
           { label: 'triadwoozie/douri', href: 'https://github.com/triadwoozie/douri', external: true },
           { label: 'Dōri Releases', href: 'https://github.com/triadwoozie/douri/releases/latest', external: true },
-          { label: 'NaMgAl-Studio/blender-plus-plus', href: 'https://github.com/NaMgAl-Studio/blender-plus-plus', external: true },
-          { label: 'Alloy Roadmap', href: 'https://github.com/NaMgAl-Studio/blender-plus-plus/blob/main/docs/ROADMAP.md', external: true },
+          { label: 'NaMgAl-Studio/Alloy', href: 'https://github.com/NaMgAl-Studio/Alloy', external: true },
+          { label: 'Alloy Roadmap', href: 'https://github.com/NaMgAl-Studio/Alloy/blob/main/docs/ROADMAP.md', external: true },
         ],
       },
     ],
@@ -109,7 +109,7 @@ export default function Footer({ onNavigate }) {
             the format evolves.
           </p>
           <p>
-            2. Alloy (NaMgAl-Studio/blender-plus-plus) is built on a Blender 5.2.2 core; P1–P5
+            2. Alloy (NaMgAl-Studio/Alloy) is built on a Blender 5.2.2 core; P1–P5
             studio tools, hybrid rendering, and Dōri round-trip features are under active
             development.
           </p>
@@ -190,8 +190,8 @@ export default function Footer({ onNavigate }) {
               github.com/triadwoozie/douri
             </a>{' '}
             and{' '}
-            <a href="https://github.com/NaMgAl-Studio/blender-plus-plus" target="_blank" rel="noreferrer">
-              github.com/NaMgAl-Studio/blender-plus-plus
+            <a href="https://github.com/NaMgAl-Studio/Alloy" target="_blank" rel="noreferrer">
+              github.com/NaMgAl-Studio/Alloy
             </a>
             .
           </p>

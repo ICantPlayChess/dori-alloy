@@ -11,8 +11,25 @@
   --bg-card-glass: #2a2a2db8;
   --bg-card-elevated: #424245b8;
   --bg-control-dark: #333336;
-  --bg-accent-blue: #0071e3;
-  --bg-accent-blue-hover: #0077ed;
+  /* Per-App Brand Accent Tokens (Dōri default: crimson-burgundy / rose) */
+  --accent: #b83c54;
+  --accent-hover: #d44d67;
+  --accent-pill-bg: #b83c54;
+  --accent-pill-hover: #d44d67;
+  --accent-dark: #6e2737;
+  --accent-dark-border: #8a3548;
+  --accent-soft: rgba(184, 60, 84, 0.22);
+  --accent-glow: rgba(184, 60, 84, 0.16);
+  --accent-btn-shadow: 0 8px 28px rgba(184, 60, 84, 0.28);
+  --accent-gradient: linear-gradient(92deg, #f5f5f7 0%, #f095a6 52%, #b83c54 100%);
+
+  --bg-accent-blue: var(--accent-pill-bg);
+  --bg-accent-blue-hover: var(--accent-pill-hover);
+  --accent-primary: var(--accent);
+  --accent-primary-hover: var(--accent-hover);
+  --accent-highlight: #f095a6;
+  --accent-tint: var(--accent-soft);
+  --accent-border: var(--accent-soft);
 
   /* Light Theme Backgrounds (Shop routes) */
   --bg-light: #f5f5f7;
@@ -28,7 +45,7 @@
   --text-white-eb: #ffffffeb;
   --text-white-8f: #ffffff8f;
   --text-muted: #86868b;
-  --text-link-dark: #2997ff;
+  --text-link-dark: var(--accent-hover);
   --text-dark: #1d1d1f;
   --text-dark-muted: #6e6e73;
   --text-dark-b8: #000000b8;
@@ -51,23 +68,59 @@
   --width-mixing: 1040px;
   --width-wide: 1440px;
 
-  /* Typography Scale (Desktop default) */
-  --fs-hero: 80px;
-  --fs-section: 64px;
-  --fs-subhero: 40px;
-  --fs-card-title: 28px;
-  --fs-lead: 24px;
-  --fs-eyebrow: 21px;
+  /* Typography Scale (Fluid Desktop default) */
+  --fs-hero: clamp(44px, 6.2vw, 80px);
+  --fs-section: clamp(38px, 5vw, 64px);
+  --fs-subhero: clamp(28px, 3.2vw, 40px);
+  --fs-card-title: clamp(22px, 2.2vw, 28px);
+  --fs-lead: clamp(19px, 1.8vw, 24px);
+  --fs-eyebrow: clamp(17px, 1.6vw, 21px);
   --fs-body: 17px;
   --fs-sm: 14px;
   --fs-xs: 12px;
 
   /* Section Spacing */
-  --section-pb: 160px;
-  --get-to-know-pt: 160px;
-  --get-to-know-pb: 216px;
-  --header-pb: 80px;
-  --gutter: 89px;
+  --section-pb: clamp(88px, 10vw, 160px);
+  --get-to-know-pt: clamp(88px, 10vw, 160px);
+  --get-to-know-pb: clamp(120px, 13vw, 216px);
+  --header-pb: clamp(44px, 5vw, 80px);
+  --gutter: clamp(20px, 5vw, 89px);
+}
+
+[data-brand='douri'] {
+  --accent: #b83c54;
+  --accent-hover: #d44d67;
+  --accent-pill-bg: #b83c54;
+  --accent-pill-hover: #d44d67;
+  --accent-dark: #6e2737;
+  --accent-dark-border: #8a3548;
+  --accent-soft: rgba(184, 60, 84, 0.22);
+  --accent-glow: rgba(184, 60, 84, 0.16);
+  --accent-btn-shadow: 0 8px 28px rgba(184, 60, 84, 0.28);
+  --accent-gradient: linear-gradient(92deg, #f5f5f7 0%, #f095a6 52%, #b83c54 100%);
+  --bg-accent-blue: var(--accent-pill-bg);
+  --bg-accent-blue-hover: var(--accent-pill-hover);
+  --accent-primary: var(--accent);
+  --accent-primary-hover: var(--accent-hover);
+  --text-link-dark: var(--accent-hover);
+}
+
+[data-brand='alloy'] {
+  --accent: #3b6ef5;
+  --accent-hover: #618eff;
+  --accent-pill-bg: #1d3a8f;
+  --accent-pill-hover: #274bb3;
+  --accent-dark: #1d3a8f;
+  --accent-dark-border: rgba(59, 110, 245, 0.4);
+  --accent-soft: rgba(59, 110, 245, 0.22);
+  --accent-glow: rgba(59, 110, 245, 0.09);
+  --accent-btn-shadow: 0 8px 28px rgba(59, 110, 245, 0.24);
+  --accent-gradient: linear-gradient(92deg, #f5f5f7 0%, #8fb1ff 52%, #3b6ef5 100%);
+  --bg-accent-blue: var(--accent-pill-bg);
+  --bg-accent-blue-hover: var(--accent-pill-hover);
+  --accent-primary: var(--accent);
+  --accent-primary-hover: var(--accent-hover);
+  --text-link-dark: var(--accent-hover);
 }
 
 @media (max-width: 1068px) {

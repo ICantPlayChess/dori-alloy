@@ -27,69 +27,106 @@ export function KnowCarousel({ slides, variant = 'media' }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const trackRef = useRef(null);
+  const activeIndexRef = useRef(0);
   const isProgrammaticRef = useRef(false);
+  const targetLeftRef = useRef(0);
   const scrollTimeoutRef = useRef(null);
   const dragStateRef = useRef({ active: false, startX: 0, startScrollLeft: 0, moved: false });
 
-  const scrollToSlide = useCallback((idx) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const clamped = Math.max(0, Math.min(slides.length - 1, idx));
-    const slideEl = track.children[clamped];
-    setActiveIndex(clamped);
-    if (!slideEl) return;
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
-    isProgrammaticRef.current = true;
+  useEffect(() => {
+    if (activeIndex >= slides.length) {
+      setActiveIndex(0);
+    }
+  }, [slides.length, activeIndex]);
+
+  const releaseProgrammatic = useCallback(() => {
+    isProgrammaticRef.current = false;
     clearTimeout(scrollTimeoutRef.current);
-    track.scrollTo({
-      left: slideEl.offsetLeft,
-      behavior: 'smooth',
-    });
-    scrollTimeoutRef.current = setTimeout(() => {
-      isProgrammaticRef.current = false;
-    }, 550);
-  }, [slides.length]);
+  }, []);
+
+  const scrollToSlide = useCallback(
+    (idx) => {
+      const track = trackRef.current;
+      if (!track || slides.length === 0) return;
+      const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+      const slideEl = track.children[clamped];
+      const firstEl = track.children[0];
+      setActiveIndex(clamped);
+      activeIndexRef.current = clamped;
+      if (!slideEl) return;
+
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const baseLeft = firstEl ? firstEl.offsetLeft : 0;
+      const targetLeft = Math.min(maxScroll, Math.max(0, slideEl.offsetLeft - baseLeft));
+
+      isProgrammaticRef.current = true;
+      targetLeftRef.current = targetLeft;
+      clearTimeout(scrollTimeoutRef.current);
+
+      track.scrollTo({
+        left: targetLeft,
+        behavior: 'smooth',
+      });
+
+      scrollTimeoutRef.current = setTimeout(() => {
+        isProgrammaticRef.current = false;
+      }, 1100);
+    },
+    [slides.length]
+  );
 
   const handleScroll = useCallback(() => {
-    if (isProgrammaticRef.current) return;
     const track = trackRef.current;
     if (!track) return;
+
+    if (isProgrammaticRef.current) {
+      if (Math.abs(track.scrollLeft - targetLeftRef.current) <= 2) {
+        releaseProgrammatic();
+      }
+      return;
+    }
+
     const children = Array.from(track.children);
     if (!children.length) return;
-
+    const baseLeft = children[0].offsetLeft;
     const currentLeft = track.scrollLeft;
+
     let closestIdx = 0;
     let minDist = Infinity;
     for (let i = 0; i < children.length; i += 1) {
-      const dist = Math.abs(children[i].offsetLeft - currentLeft);
+      const dist = Math.abs(children[i].offsetLeft - baseLeft - currentLeft);
       if (dist < minDist) {
         minDist = dist;
         closestIdx = i;
       }
     }
     setActiveIndex(closestIdx);
-  }, []);
+  }, [releaseProgrammatic]);
 
   useEffect(() => {
-    if (!isPlaying) return undefined;
+    const track = trackRef.current;
+    if (!track) return undefined;
+    const onScrollEnd = () => {
+      if (isProgrammaticRef.current) {
+        releaseProgrammatic();
+      }
+    };
+    track.addEventListener('scrollend', onScrollEnd);
+    return () => track.removeEventListener('scrollend', onScrollEnd);
+  }, [releaseProgrammatic]);
+
+  useEffect(() => {
+    if (!isPlaying || slides.length <= 1) return undefined;
     const timer = setInterval(() => {
-      setActiveIndex((prev) => {
-        const next = (prev + 1) % slides.length;
-        const track = trackRef.current;
-        const slideEl = track?.children[next];
-        if (track && slideEl) {
-          isProgrammaticRef.current = true;
-          clearTimeout(scrollTimeoutRef.current);
-          track.scrollTo({ left: slideEl.offsetLeft, behavior: 'smooth' });
-          scrollTimeoutRef.current = setTimeout(() => {
-            isProgrammaticRef.current = false;
-          }, 550);
-        }
-        return next;
-      });
+      const next = (activeIndexRef.current + 1) % slides.length;
+      scrollToSlide(next);
     }, 5000);
     return () => clearInterval(timer);
-  }, [isPlaying, slides.length]);
+  }, [isPlaying, slides.length, scrollToSlide]);
 
   useEffect(() => {
     return () => clearTimeout(scrollTimeoutRef.current);
@@ -98,6 +135,7 @@ export function KnowCarousel({ slides, variant = 'media' }) {
   const onMouseDown = (e) => {
     const track = trackRef.current;
     if (!track) return;
+    releaseProgrammatic();
     dragStateRef.current = {
       active: true,
       startX: e.pageX,
@@ -113,7 +151,7 @@ export function KnowCarousel({ slides, variant = 'media' }) {
     const dx = e.pageX - drag.startX;
     if (Math.abs(dx) > 5) {
       drag.moved = true;
-      isProgrammaticRef.current = false;
+      releaseProgrammatic();
       track.scrollLeft = drag.startScrollLeft - dx;
     }
   };
@@ -128,6 +166,8 @@ export function KnowCarousel({ slides, variant = 'media' }) {
         ref={trackRef}
         className="dp-know-track"
         onScroll={handleScroll}
+        onWheel={releaseProgrammatic}
+        onTouchStart={releaseProgrammatic}
         onMouseDown={onMouseDown}
         onMouseMove={onMouseMove}
         onMouseUp={endDrag}
@@ -173,6 +213,7 @@ export function KnowCarousel({ slides, variant = 'media' }) {
           type="button"
           className="dp-know-nav-btn"
           aria-label="Previous slide"
+          disabled={slides.length <= 1}
           onClick={() => scrollToSlide((activeIndex - 1 + slides.length) % slides.length)}
         >
           ‹
@@ -194,6 +235,7 @@ export function KnowCarousel({ slides, variant = 'media' }) {
           type="button"
           className="dp-know-nav-btn"
           aria-label="Next slide"
+          disabled={slides.length <= 1}
           onClick={() => scrollToSlide((activeIndex + 1) % slides.length)}
         >
           ›
@@ -217,79 +259,106 @@ export function CardCarousel({ cards }) {
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(cards.length > 1);
   const isProgrammaticRef = useRef(false);
+  const targetLeftRef = useRef(0);
   const scrollTimeoutRef = useRef(null);
+
+  useEffect(() => {
+    if (activeIndex >= cards.length) {
+      setActiveIndex(0);
+    }
+  }, [cards.length, activeIndex]);
+
+  const releaseProgrammatic = useCallback(() => {
+    isProgrammaticRef.current = false;
+    clearTimeout(scrollTimeoutRef.current);
+  }, []);
 
   const updateEdgeState = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
-    const maxScroll = track.scrollWidth - track.clientWidth;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
     setCanPrev(track.scrollLeft > 4);
     setCanNext(track.scrollLeft < maxScroll - 4);
 
-    if (!isProgrammaticRef.current) {
-      const children = Array.from(track.children);
-      let closestIdx = 0;
-      let minDist = Infinity;
-      for (let i = 0; i < children.length; i += 1) {
-        const dist = Math.abs(children[i].offsetLeft - track.scrollLeft - children[0].offsetLeft);
-        if (dist < minDist) {
-          minDist = dist;
-          closestIdx = i;
-        }
+    if (isProgrammaticRef.current) {
+      if (Math.abs(track.scrollLeft - targetLeftRef.current) <= 2) {
+        releaseProgrammatic();
       }
-      setActiveIndex(closestIdx);
+      return;
     }
-  }, []);
+
+    const children = Array.from(track.children);
+    if (!children.length) return;
+    const baseLeft = children[0].offsetLeft;
+    let closestIdx = 0;
+    let minDist = Infinity;
+    for (let i = 0; i < children.length; i += 1) {
+      const dist = Math.abs(children[i].offsetLeft - baseLeft - track.scrollLeft);
+      if (dist < minDist) {
+        minDist = dist;
+        closestIdx = i;
+      }
+    }
+    setActiveIndex(closestIdx);
+  }, [releaseProgrammatic]);
 
   useEffect(() => {
     updateEdgeState();
     window.addEventListener('resize', updateEdgeState);
+    const track = trackRef.current;
+    const onScrollEnd = () => {
+      if (isProgrammaticRef.current) {
+        releaseProgrammatic();
+      }
+    };
+    track?.addEventListener('scrollend', onScrollEnd);
     return () => {
       window.removeEventListener('resize', updateEdgeState);
+      track?.removeEventListener('scrollend', onScrollEnd);
       clearTimeout(scrollTimeoutRef.current);
     };
-  }, [updateEdgeState]);
+  }, [updateEdgeState, releaseProgrammatic]);
 
   const scrollToCard = (idx) => {
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || cards.length === 0) return;
     const clamped = Math.max(0, Math.min(cards.length - 1, idx));
     const cardEl = track.children[clamped];
     const firstEl = track.children[0];
     if (!cardEl || !firstEl) return;
 
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const targetLeft = Math.min(maxScroll, Math.max(0, cardEl.offsetLeft - firstEl.offsetLeft));
+
     setActiveIndex(clamped);
     isProgrammaticRef.current = true;
+    targetLeftRef.current = targetLeft;
     clearTimeout(scrollTimeoutRef.current);
+
     track.scrollTo({
-      left: cardEl.offsetLeft - firstEl.offsetLeft,
+      left: targetLeft,
       behavior: 'smooth',
     });
+
     scrollTimeoutRef.current = setTimeout(() => {
       isProgrammaticRef.current = false;
-      updateEdgeState();
-    }, 550);
+    }, 1100);
   };
 
   const scrollByCard = (dir) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const firstCard = track.firstElementChild;
-    const step = firstCard ? firstCard.getBoundingClientRect().width + 20 : 400;
     const nextIdx = Math.max(0, Math.min(cards.length - 1, activeIndex + dir));
-    setActiveIndex(nextIdx);
-    isProgrammaticRef.current = true;
-    clearTimeout(scrollTimeoutRef.current);
-    track.scrollBy({ left: dir * step, behavior: 'smooth' });
-    scrollTimeoutRef.current = setTimeout(() => {
-      isProgrammaticRef.current = false;
-      updateEdgeState();
-    }, 550);
+    scrollToCard(nextIdx);
   };
 
   return (
     <div className="dp-carousel-wrap">
-      <div className="dp-carousel-track" ref={trackRef} onScroll={updateEdgeState}>
+      <div
+        className="dp-carousel-track"
+        ref={trackRef}
+        onScroll={updateEdgeState}
+        onWheel={releaseProgrammatic}
+        onTouchStart={releaseProgrammatic}
+      >
         {cards.map((card) => (
           <article key={card.title} className="dp-feature-card">
             {card.img ? (

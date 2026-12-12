@@ -32,8 +32,8 @@ body.theme-dark {
 }
 
 body.theme-docs {
-  background-color: #0d1117;
-  color: #e6edf3;
+  background-color: #000000;
+  color: #e5e5e7;
   font-size: 16px;
 }
 
@@ -85,31 +85,16 @@ p {
 
 /* Focus ring */
 :focus-visible {
-  outline: 2px solid var(--bg-accent-blue);
+  outline: 2px solid var(--accent-primary, #d08775);
   outline-offset: 2px;
 }
 
 /* Shared container */
 .container-content {
   width: 100%;
-  max-width: var(--width-content);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
-}
-
-@media (min-width: 1440px) {
-  .container-content {
-    padding-left: 0;
-    padding-right: 0;
-  }
-}
-
-@media (max-width: 734px) {
-  .container-content {
-    max-width: 420px;
-  }
+  max-width: calc(var(--width-content) + 48px);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 32px);
 }
 
 /* Pill buttons */
@@ -162,9 +147,11 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  transition: color 0.18s ease;
 }
 
 .link-blue:hover {
+  color: var(--accent-primary-hover, #e4a08e);
   text-decoration: underline;
 }
 

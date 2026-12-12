@@ -124,8 +124,8 @@ const ALLOY_TABS = [
 
 const ALLOY_FAQ = [
   {
-    q: 'What is Alloy (blender-plus-plus)?',
-    a: 'Alloy (NaMgAl-Studio/blender-plus-plus) is a Blender 5.2.2 fork for painting, stylized rendering, and finishing a shot in the same project while preserving .blend files, native editors, and the C++ core.',
+    q: 'What is Alloy?',
+    a: 'Alloy (NaMgAl-Studio/Alloy) is a Blender 5.2.2 fork for painting, stylized rendering, and finishing a shot in the same project while preserving .blend files, native editors, and the C++ core.',
   },
   {
     q: 'Does Alloy replace Blender’s native UI?',
@@ -153,7 +153,7 @@ export default function AlloyPage({ onNavigate }) {
   const toggleFaq = (q) => setOpenFaqs((prev) => ({ ...prev, [q]: !prev[q] }));
 
   return (
-    <div className="dp-page">
+    <div className="dp-page" data-brand="alloy">
       <GlobalNav activeRoute="/alloy/" onNavigate={onNavigate} />
       <LocalNav
         title="Alloy"
@@ -164,7 +164,7 @@ export default function AlloyPage({ onNavigate }) {
           { label: 'Docs', href: '/docs/', route: '/docs/' },
         ]}
         ctaLabel="GitHub"
-        ctaHref="https://github.com/NaMgAl-Studio/blender-plus-plus"
+        ctaHref="https://github.com/NaMgAl-Studio/Alloy"
         onNavigate={onNavigate}
       />
 
@@ -172,11 +172,17 @@ export default function AlloyPage({ onNavigate }) {
         {/* 1. Hero */}
         <section id="overview" className="dp-hero" aria-label="Alloy Hero">
           <div className="container-content dp-hero-inner">
+            <div className="dp-dev-notice" role="status">
+              <span className="dp-dev-notice-dot" aria-hidden="true" />
+              <span>
+                <strong>Development in progress:</strong> Alloy isn&apos;t ready to be usable yet.
+              </span>
+            </div>
             <div className="dp-alloy-viewport" style={{ width: '100%', maxWidth: 980, marginBottom: 32 }}>
               <div className="dp-alloy-viewport-bar">
                 <span className="dp-tech-dots"><i /><i /><i /></span>
                 <span className="dp-alloy-badge">Blender 5.2.2 Core · extern/bpp_rust</span>
-                <span className="dp-alloy-repo">NaMgAl-Studio/blender-plus-plus</span>
+                <span className="dp-alloy-repo">NaMgAl-Studio/Alloy</span>
               </div>
               <div className="dp-alloy-viewport-body">
                 <div className="dp-alloy-term-line">
@@ -247,7 +253,7 @@ export default function AlloyPage({ onNavigate }) {
               <div className="dp-alloy-viewport-bar">
                 <span className="dp-tech-dots"><i /><i /><i /></span>
                 <span className="dp-alloy-badge">{currentAlloy.badge}</span>
-                <span className="dp-alloy-repo">NaMgAl-Studio/blender-plus-plus</span>
+                <span className="dp-alloy-repo">NaMgAl-Studio/Alloy</span>
               </div>
               <div className="dp-alloy-viewport-body">
                 {currentAlloy.terminal.map((line, i) => (
@@ -301,14 +307,14 @@ export default function AlloyPage({ onNavigate }) {
               <div className="dp-eco-card">
                 <h3>Rust Workspace</h3>
                 <p>Rust/Cargo 1.95+ and C++20 toolchain for the cxx bridge under extern/bpp_rust.</p>
-                <a href="https://github.com/NaMgAl-Studio/blender-plus-plus" target="_blank" rel="noreferrer" className="link-blue">
+                <a href="https://github.com/NaMgAl-Studio/Alloy" target="_blank" rel="noreferrer" className="link-blue">
                   View Repository ›
                 </a>
               </div>
               <div className="dp-eco-card">
                 <h3>Optional FSR 4.1.1</h3>
                 <p>fsr4-vk translates DXIL shaders from AMD FidelityFX SDK 2.3.0 to SPIR-V into target/fsr4-vk/.</p>
-                <a href="https://github.com/NaMgAl-Studio/blender-plus-plus/blob/main/docs/ROADMAP.md" target="_blank" rel="noreferrer" className="link-blue">
+                <a href="https://github.com/NaMgAl-Studio/Alloy/blob/main/docs/ROADMAP.md" target="_blank" rel="noreferrer" className="link-blue">
                   Alloy Roadmap ›
                 </a>
               </div>

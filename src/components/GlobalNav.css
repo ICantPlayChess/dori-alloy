@@ -1,6 +1,10 @@
 .global-nav-wrapper {
   position: relative;
   z-index: 1001;
+  font-family: var(--font-text);
+  font-size: 21px;
+  line-height: 1.47059;
+  letter-spacing: -0.022em;
 }
 
 .global-nav {
